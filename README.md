@@ -60,6 +60,17 @@ Build locally:
 xcodebuild -project Macchiato.xcodeproj -scheme Macchiato -configuration Debug build
 ```
 
+Run the sleep-watchdog tests:
+
+```sh
+swift test
+```
+
+While **Keep Awake** is enabled, Macchiato watches the system power preferences,
+rechecks after wake and power-source changes, and performs a fallback check once
+per minute. If another process clears `SleepDisabled`, Macchiato restores and
+verifies it without rewriting the setting during healthy checks.
+
 Build the internal distribution DMG:
 
 ```sh
@@ -108,3 +119,6 @@ Suggested flow:
 3. Run `scripts/analyze-sleep-log.sh sleep-test-logs/*.csv`.
 
 The analyzer reports sample count, wall time, maximum timestamp gap, whether the Macchiato power assertion was observed, and how many samples saw `SleepDisabled=1`. A large gap means the logger stopped running during the test window, which usually indicates sleep.
+
+See [Watchdog Testing](docs/watchdog-testing.md) for drift-recovery, race, and
+week-long soak-test checks.
