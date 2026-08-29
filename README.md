@@ -21,6 +21,12 @@ Macchiato gives you a single menu bar switch:
 - **On:** keep the Mac awake, including lid-closed use.
 - **Off:** restore normal macOS sleep behavior.
 
+## Extra Safety Features
+
+- **Low-battery back-off.** While Keep Awake is on, Macchiato watches the battery. If the level reaches **10% or less on battery power** (not charging), it automatically turns Keep Awake off — releasing the power assertion and restoring normal sleep via `pmset disablesleep 0` — and posts a notification explaining why. The app keeps running, so you can turn Keep Awake back on once the Mac is plugged in.
+- **Lid-closed screen handling.** `pmset disablesleep` keeps the Mac awake with the lid closed, but the built-in display then stays powered at full brightness inside a closed lid (heat + wasted battery). Macchiato reads the lid angle sensor and, while Keep Awake is on, either **dims the built-in screen to black** (default, brightness restored on open) or **sleeps the built-in display**. Pick the mode from the "On lid close" control in the menu; external displays are never touched.
+- **Optional: no lock while the lid is closed.** macOS normally asks for a password right after the screensaver engages or the display turns off, so opening a lid-closed Mac means unlocking it first. With "Prevent lock while lid closed" enabled, Macchiato periodically asserts user activity while the lid is closed, keeping the session unlocked so opening the lid lands straight on the desktop. Off by default; if the app exits, the normal lock policy resumes within a minute.
+
 ## How To Use
 
 1. Launch **Macchiato**.
