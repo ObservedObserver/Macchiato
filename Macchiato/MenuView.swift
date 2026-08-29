@@ -9,7 +9,9 @@ struct MenuView: View {
         VStack(spacing: 14) {
             header
             awakeToggle
+            lidOptions
             statusArea
+            lowBatteryNotice
             footer
         }
         .padding(16)
@@ -93,13 +95,101 @@ struct MenuView: View {
         .buttonStyle(.plain)
     }
 
+    private var lidOptions: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack {
+                Text("On lid close")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.secondary)
+
+                Spacer()
+
+                if power.isActive {
+                    Label(power.isLidClosed ? "Lid closed" : "Lid open", systemImage: power.isLidClosed ? "laptopcomputer.and.arrow.down" : "laptopcomputer.and.arrow.up")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+
+            Picker("On lid close", selection: lidModeBinding) {
+                ForEach(LidScreenMode.allCases, id: \.self) { mode in
+                    Text(LocalizedStringKey(mode.title)).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+
+            Text(lidModeCaption)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(.tertiary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(13)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Color.white.opacity(0.36))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.5), lineWidth: 1)
+        )
+    }
+
+    private var lidModeBinding: Binding<LidScreenMode> {
+        Binding(
+            get: { power.lidScreenMode },
+            set: { power.lidScreenMode = $0 }
+        )
+    }
+
+    private var lidModeCaption: LocalizedStringKey {
+        power.lidScreenMode == .dimBrightness
+            ? "Built-in screen dims to black while the lid is closed, restored on open."
+            : "Built-in display sleeps while the lid is closed, wakes on open."
+    }
+
+    private var lowBatteryNotice: some View {
+        Group {
+            if power.stoppedDueToLowBattery {
+                HStack(spacing: 8) {
+                    Image(systemName: "battery.25%")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.red)
+
+                    Text("Battery low — Keep Awake turned off")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(.red)
+                        .lineLimit(2)
+
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 2)
+            }
+        }
+    }
+
+    private var batteryText: String? {
+        guard let level = power.batteryLevel else { return nil }
+        let key = power.isOnBatteryPower ? "Battery %lld%%" : "Battery %lld%% · Charging"
+        return String.localizedStringWithFormat(NSLocalizedString(key, comment: "battery footer"), level)
+    }
+
+    private var statusText: LocalizedStringKey {
+        if let lastError = power.lastError {
+            return LocalizedStringKey(lastError)
+        }
+        return "Applying system sleep setting..."
+    }
+
     private var statusArea: some View {
         HStack(spacing: 8) {
             Image(systemName: power.lastError == nil ? "clock.arrow.circlepath" : "exclamationmark.triangle.fill")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(statusColor)
 
-            Text(power.lastError ?? "Applying system sleep setting...")
+            Text(statusText)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(statusColor)
                 .lineLimit(3)
@@ -141,9 +231,15 @@ struct MenuView: View {
 
     private var footer: some View {
         HStack {
-            Text("Menu bar utility")
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(.tertiary)
+            if let batteryText {
+                Text(batteryText)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.tertiary)
+            } else {
+                Text("Menu bar utility")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.tertiary)
+            }
 
             Spacer()
 
