@@ -15,6 +15,11 @@
 		<key>app.macchiato.Macchiato.PowerHelper</key>
 		<true/>
 	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
 	<key>RunAtLoad</key>
 	<true/>
 </dict>

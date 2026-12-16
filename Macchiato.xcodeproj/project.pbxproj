@@ -15,6 +15,7 @@
 		20A0000A0000000000000002 /* PowerHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A000010000000000000002 /* PowerHelperProtocol.swift */; };
 		20A0000A0000000000000003 /* PowerHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A000010000000000000003 /* PowerHelper.swift */; };
 		20A0000A0000000000000004 /* PowerHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A000010000000000000002 /* PowerHelperProtocol.swift */; };
+		20A0000A0000000000000005 /* SleepOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A000010000000000000006 /* SleepOverride.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,6 +40,7 @@
 		20A000010000000000000003 /* PowerHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerHelper.swift; sourceTree = "<group>"; };
 		20A000010000000000000004 /* app.macchiato.Macchiato.PowerHelper.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = app.macchiato.Macchiato.PowerHelper.plist; sourceTree = "<group>"; };
 		20A000010000000000000005 /* app.macchiato.Macchiato.PowerHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = app.macchiato.Macchiato.PowerHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		20A000010000000000000006 /* SleepOverride.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepOverride.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,6 +87,7 @@
 		20A000030000000000000001 /* MacchiatoHelper */ = {
 			isa = PBXGroup;
 			children = (
+				20A000010000000000000006 /* SleepOverride.swift */,
 				20A000010000000000000003 /* PowerHelper.swift */,
 				20A000010000000000000004 /* app.macchiato.Macchiato.PowerHelper.plist */,
 			);
@@ -237,6 +240,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				20A0000A0000000000000005 /* SleepOverride.swift in Sources */,
 				20A0000A0000000000000003 /* PowerHelper.swift in Sources */,
 				20A0000A0000000000000004 /* PowerHelperProtocol.swift in Sources */,
 			);
